@@ -1,0 +1,20 @@
+{
+  "name": "ghostswitch-agent",
+  "version": "1.0.0",
+  "description": "GhostSwitch Desktop Agent — remote control daemon for Windows",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "pair": "node pairing.js"
+  },
+  "dependencies": {
+    "@stomp/stompjs": "^7.0.0",
+    "systeminformation": "^5.22.11",
+    "ws": "^8.17.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "GhostSwitch",
+  "license": "MIT"
+}

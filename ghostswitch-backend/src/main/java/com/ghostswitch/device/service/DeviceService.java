@@ -8,6 +8,7 @@ import com.ghostswitch.device.dto.PairRequest;
 import com.ghostswitch.device.model.Device;
 import com.ghostswitch.device.model.DeviceStatus;
 import com.ghostswitch.device.repository.DeviceRepository;
+import com.ghostswitch.security.JwtTokenProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -34,10 +35,14 @@ public class DeviceService {
 
     private final DeviceRepository deviceRepository;
     private final UserRepository userRepository;
+    private final JwtTokenProvider jwtTokenProvider;
 
-    public DeviceService(DeviceRepository deviceRepository, UserRepository userRepository) {
+    public DeviceService(DeviceRepository deviceRepository,
+                         UserRepository userRepository,
+                         JwtTokenProvider jwtTokenProvider) {
         this.deviceRepository = deviceRepository;
         this.userRepository = userRepository;
+        this.jwtTokenProvider = jwtTokenProvider;
     }
 
     /** Get all devices for a user */
@@ -82,8 +87,11 @@ public class DeviceService {
         deviceRepository.save(device);
         pairingCodes.remove(request.getPairingCode());
 
+        // Generate long-lived device JWT for WebSocket auth
+        String deviceToken = jwtTokenProvider.generateDeviceToken(deviceKey);
+
         log.info("Device '{}' paired for user {} with key {}", request.getDeviceName(), user.getUsername(), deviceKey);
-        return toDto(device);
+        return toDtoWithToken(device, deviceToken);
     }
 
     /** Direct pair (for authenticated users creating devices) */
@@ -182,6 +190,13 @@ public class DeviceService {
                 .ipAddress(device.getIpAddress())
                 .pairedAt(device.getPairedAt())
                 .build();
+    }
+
+    /** toDto variant that includes the deviceToken — only for initial pairing response */
+    private DeviceDto toDtoWithToken(Device device, String deviceToken) {
+        DeviceDto dto = toDto(device);
+        dto.setDeviceToken(deviceToken);
+        return dto;
     }
 
     /** Internal record for pairing code entries */

@@ -51,6 +51,29 @@ public class JwtTokenProvider {
         return buildToken(username, refreshExpirationMs, "REFRESH");
     }
 
+    /**
+     * Generate a long-lived device token for the desktop agent.
+     * Subject = deviceKey, type = DEVICE, expiry = 1 year.
+     * The agent stores this and uses it as the ?token= WS query param.
+     */
+    public String generateDeviceToken(String deviceKey) {
+        return buildToken(deviceKey, 365L * 24 * 60 * 60 * 1000, "DEVICE");
+    }
+
+    /** Extract the token type claim (ACCESS | REFRESH | DEVICE) */
+    public String getTokenType(String token) {
+        try {
+            return (String) Jwts.parser()
+                    .verifyWith(key)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .get("type");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** Extract username from token */
     public String getUsernameFromToken(String token) {
         return Jwts.parser()
