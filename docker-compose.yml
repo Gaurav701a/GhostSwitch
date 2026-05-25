@@ -1,27 +1,18 @@
+# ============================================
+# GhostSwitch — Docker Compose
+# ============================================
+# Database is now hosted on Supabase (cloud PostgreSQL).
+# No local database container needed.
+#
+# This file is kept for potential future services
+# (e.g., Redis cache, reverse proxy).
+#
+# To run the application:
+#   1. Backend:  cd ghostswitch-backend && mvn spring-boot:run
+#   2. Frontend: cd ghostswitch-frontend && npm run dev
+#   3. Agent:    cd ghostswitch-agent && node agent.js
+
 version: '3.8'
 
-services:
-  mysql:
-    image: mysql:8.0
-    container_name: ghostswitch-db
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-ghostswitch_root}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-ghostswitch}
-      MYSQL_USER: ${MYSQL_USER:-ghostswitch}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ghostswitch_pass}
-    ports:
-      - "${MYSQL_PORT:-3306}:3306"
-    volumes:
-      - ghostswitch_data:/var/lib/mysql
-      - ./ghostswitch-backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
-    command: --default-authentication-plugin=mysql_native_password
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-volumes:
-  ghostswitch_data:
-    driver: local
+# No services needed — Supabase provides the PostgreSQL database.
+# services: {}

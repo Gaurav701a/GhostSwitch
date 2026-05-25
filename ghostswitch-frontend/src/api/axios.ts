@@ -2,7 +2,9 @@ import axios from 'axios'
 import { useAuthStore } from '../store/authStore'
 
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api/v1',
+  // In dev, Vite proxies /api → http://localhost:8080/api
+  // In production, set VITE_API_URL env variable
+  baseURL: import.meta.env.VITE_API_URL ?? '/api/v1',
   headers: { 'Content-Type': 'application/json' },
 })
 
