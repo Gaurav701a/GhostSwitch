@@ -52,7 +52,7 @@ export default function Settings() {
             { label:'WebSocket',    value:'ws://localhost:8080/ws' },
             { label:'Heartbeat',    value:'Every 5 seconds' },
           ].map(({ label, value }) => (
-            <div key={label} className="flex items-center justify-between py-2 px-3 rounded-xl"
+            <div key={label} className="flex flex-col sm:flex-row sm:items-center justify-between py-2 px-3 rounded-xl gap-1"
               style={{ background:'rgba(255,255,255,0.02)' }}>
               <span className="text-sm text-slate-400">{label}</span>
               <span className="text-sm font-mono text-cyan-400">{value}</span>

@@ -15,11 +15,11 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Handle 401 — clear auth and redirect to login
+// Handle 401/403 — clear auth and redirect to login
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401) {
+    if (err.response?.status === 401 || err.response?.status === 403) {
       useAuthStore.getState().logout()
       window.location.href = '/login'
     }

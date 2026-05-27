@@ -46,18 +46,18 @@ export default function Dashboard() {
   const onlineCount = devices.filter((d) => d.status === 'ONLINE').length
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Dashboard</h1>
-          <p className="text-slate-400 mt-0.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Dashboard</h1>
+          <p className="text-slate-400 text-sm mt-0.5">
             {onlineCount} of {devices.length} device{devices.length !== 1 ? 's' : ''} online
           </p>
         </div>
         <Link to="/pair">
-          <button id="btn-add-device" className="btn-primary">
-            <Plus size={16} /> Add Device
+          <button id="btn-add-device" className="btn-primary !w-auto text-sm">
+            <Plus size={16} /> <span className="hidden sm:inline">Add Device</span><span className="sm:hidden">Add</span>
           </button>
         </Link>
       </div>
@@ -77,7 +77,7 @@ export default function Dashboard() {
           <Link to="/pair"><button className="btn-primary">Pair a Device</button></Link>
         </GlassCard>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {devices.map((d) => (
             <DeviceCard key={d.id} device={d}
               stats={liveStats[d.id]}
@@ -104,7 +104,7 @@ function DeviceCard({ device, stats, onDelete, onCommand, onClick }: {
 
   return (
     <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }}
-      className="glass glass-hover p-6 cursor-pointer" onClick={onClick}>
+      className="glass glass-hover p-4 sm:p-6 cursor-pointer" onClick={onClick}>
       {/* Header */}
       <div className="flex items-start justify-between mb-5">
         <div className="flex items-center gap-3">
@@ -129,11 +129,11 @@ function DeviceCard({ device, stats, onDelete, onCommand, onClick }: {
 
       {/* Metrics */}
       {isOnline && stats ? (
-        <div className="flex justify-around mb-5">
-          <MetricGauge value={stats.cpuUsage ?? 0}     label="CPU"     color="#00f5ff" size={90} />
-          <MetricGauge value={stats.ramUsage ?? 0}     label="RAM"     color="#8b5cf6" size={90} />
-          <MetricGauge value={stats.batteryPercent ?? 0} label="Batt"  color="#34d399" size={90} />
-          <MetricGauge value={stats.diskUsage ?? 0}    label="Disk"    color="#f59e0b" size={90} />
+        <div className="grid grid-cols-4 gap-2 sm:flex sm:justify-around mb-5">
+          <MetricGauge value={stats.cpuUsage ?? 0}     label="CPU"     color="#00f5ff" size={70} />
+          <MetricGauge value={stats.ramUsage ?? 0}     label="RAM"     color="#8b5cf6" size={70} />
+          <MetricGauge value={stats.batteryPercent ?? 0} label="Batt"  color="#34d399" size={70} />
+          <MetricGauge value={stats.diskUsage ?? 0}    label="Disk"    color="#f59e0b" size={70} />
         </div>
       ) : (
         <div className="flex items-center justify-center h-20 mb-5 text-slate-600 text-sm">
@@ -151,7 +151,7 @@ function DeviceCard({ device, stats, onDelete, onCommand, onClick }: {
         ].map(({ id, label }) => (
           <button key={id} id={`btn-cmd-${device.id}-${id.toLowerCase()}`}
             onClick={() => onCommand(id)} disabled={!isOnline}
-            className="btn-ghost text-xs px-3 py-1.5 disabled:opacity-30 disabled:cursor-not-allowed">
+            className="btn-ghost !text-xs !px-3 !py-1.5 !w-auto !min-h-0 disabled:opacity-30 disabled:cursor-not-allowed">
             {label}
           </button>
         ))}

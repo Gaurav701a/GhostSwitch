@@ -17,10 +17,10 @@ export default function Logs() {
   }, [])
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Activity Logs</h1>
-        <p className="text-slate-400 mt-1">Audit trail of all actions and commands</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-white">Activity Logs</h1>
+        <p className="text-slate-400 text-sm mt-1">Audit trail of all actions and commands</p>
       </div>
 
       <GlassCard>
@@ -41,7 +41,7 @@ export default function Logs() {
               <motion.div key={log.id}
                 initial={{ opacity:0, x:-8 }} animate={{ opacity:1, x:0 }}
                 transition={{ delay: i * 0.03 }}
-                className="flex items-center justify-between py-3 px-4 rounded-xl transition-colors hover:bg-white/3">
+                className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-3 sm:px-4 rounded-xl transition-colors hover:bg-white/3 gap-1 sm:gap-0">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full flex-shrink-0"
                     style={{ background: '#00f5ff', boxShadow:'0 0 6px #00f5ff' }} />

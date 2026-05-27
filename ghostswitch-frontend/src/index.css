@@ -155,3 +155,38 @@ body {
 /* ── Radial progress ring ──────────────────────────────────────────────── */
 .ring-track { stroke: rgba(255,255,255,0.06); }
 .ring-bar   { stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  /* Touch-friendly buttons on mobile */
+  .btn-primary, .btn-ghost, .btn-danger {
+    min-height: 44px;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  /* Cards — reduce padding and radius on small screens */
+  .glass {
+    border-radius: 12px;
+  }
+
+  /* Inputs — slightly larger for touch */
+  .gs-input {
+    font-size: 1rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Stack header items vertically on very small screens */
+  .btn-primary, .btn-ghost, .btn-danger {
+    width: 100%;
+  }
+
+  /* Full-width command grid */
+  .glass {
+    padding: 1rem;
+  }
+}
+

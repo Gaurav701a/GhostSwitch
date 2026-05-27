@@ -15,7 +15,8 @@ function AppLayout() {
   return (
     <div className="flex min-h-screen cyber-bg">
       <Sidebar />
-      <main className="ml-64 flex-1 p-8 min-h-screen">
+      {/* pt-16 on mobile for the fixed top bar, lg:pt-0 + lg:ml-64 for desktop sidebar */}
+      <main className="flex-1 pt-16 px-4 pb-6 lg:pt-0 lg:ml-64 lg:p-8 min-h-screen w-full">
         <Outlet />
       </main>
     </div>

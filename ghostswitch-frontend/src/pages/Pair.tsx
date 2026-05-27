@@ -14,7 +14,7 @@ export default function Pair() {
     setLoading(true)
     try {
       const res = await generatePairingCode()
-      setCode(res.data.data)
+      setCode(res.data.data.code)
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Could not generate code')
     } finally {
@@ -31,10 +31,10 @@ export default function Pair() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-4 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Pair a Device</h1>
-        <p className="text-slate-400 mt-1">Connect your laptop agent to GhostSwitch</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-white">Pair a Device</h1>
+        <p className="text-slate-400 text-sm mt-1">Connect your laptop agent to GhostSwitch</p>
       </div>
 
       <GlassCard glow="cyan">
@@ -64,7 +64,7 @@ export default function Pair() {
                         <motion.div key={i}
                           initial={{ opacity:0, y:-10 }} animate={{ opacity:1, y:0 }}
                           transition={{ delay: i * 0.06 }}
-                          className="w-11 h-14 flex items-center justify-center rounded-xl text-2xl font-bold text-cyan-400"
+                          className="w-9 h-12 sm:w-11 sm:h-14 flex items-center justify-center rounded-lg sm:rounded-xl text-xl sm:text-2xl font-bold text-cyan-400"
                           style={{ background:'rgba(0,245,255,0.08)', border:'1px solid rgba(0,245,255,0.25)',
                             boxShadow:'0 0 12px rgba(0,245,255,0.15)' }}>
                           {d}
