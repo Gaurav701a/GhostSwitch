@@ -10,9 +10,32 @@ Make sure you have these installed:
 
 ---
 
-## Step 1: Start the Backend (Spring Boot)
+## ⚡ Easy Way (Startup Scripts)
 
-Open **Terminal 1** and run:
+Open **3 separate terminals** in the project root (`d:\GhostSwitch`) and run:
+
+**Terminal 1 — Backend:**
+```powershell
+.\start-backend.ps1
+```
+
+**Terminal 2 — Frontend:**
+```powershell
+.\start-frontend.ps1
+```
+
+**Terminal 3 — Agent:**
+```powershell
+.\start-agent.ps1
+```
+
+That's it! The scripts handle everything — loading env variables, installing dependencies, and pairing.
+
+---
+
+## 🔧 Manual Way (If Scripts Don't Work)
+
+### Step 1: Start the Backend
 
 ```powershell
 cd d:\GhostSwitch\ghostswitch-backend
@@ -25,70 +48,25 @@ $env:JWT_SECRET='404E635266556A586E3272357538782F413F4428472B4B6250645367566B597
 mvn spring-boot:run
 ```
 
-✅ Wait until you see: `Started GhostSwitchApplication in XX seconds`
-Backend runs on **http://localhost:8080**
+✅ Wait for: `Started GhostSwitchApplication in XX seconds`
 
----
-
-## Step 2: Start the Frontend (Vite + React)
-
-Open **Terminal 2** and run:
+### Step 2: Start the Frontend
 
 ```powershell
 cd d:\GhostSwitch\ghostswitch-frontend
 npm run dev
 ```
 
-✅ Wait until you see: `VITE ready in XXX ms`
-Frontend runs on **http://localhost:3000**
+✅ Wait for: `VITE ready in XXX ms`
 
----
-
-## Step 3: Start the Desktop Agent (Node.js)
-
-### First Time — Pairing
-
-Open **Terminal 3** and run:
-
-```powershell
-cd d:\GhostSwitch\ghostswitch-agent
-node pairing.js
-```
-
-1. Press **Enter** to accept the default server URL (`http://localhost:8080`)
-2. Go to http://localhost:3000 → Login → Click **"Add Device"** → **"Generate Code"**
-3. Enter the 6-digit code into the agent terminal
-4. Press **Enter** for the device name (uses your PC name)
-
-### After Pairing — Run the Agent
+### Step 3: Start the Agent
 
 ```powershell
 cd d:\GhostSwitch\ghostswitch-agent
 node agent.js
 ```
 
-✅ You should see: `✅ Connected to GhostSwitch backend`
-
----
-
-## Quick Start (All-in-One)
-
-You can also copy-paste this single block to start backend + frontend:
-
-```powershell
-# Terminal 1 — Backend
-cd d:\GhostSwitch\ghostswitch-backend; $env:DB_URL='jdbc:postgresql://db.hufckanckhiboylhuudv.supabase.co:5432/postgres?sslmode=require'; $env:DB_USER='postgres'; $env:DB_PASS='!p%QWERTy#$b3KR'; $env:JWT_SECRET='404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970'; mvn spring-boot:run
-```
-
-```powershell
-# Terminal 2 — Frontend
-cd d:\GhostSwitch\ghostswitch-frontend; npm run dev
-```
-
-```powershell
-# Terminal 3 — Agent
-cd d:\GhostSwitch\ghostswitch-agent; node agent.js
-```
+> **First time?** Run `node pairing.js` first, press Enter for the server URL, then enter the 6-digit code from the browser dashboard.
 
 ---
 
@@ -104,11 +82,11 @@ Or register a new account at http://localhost:3000/register
 
 ## Ports Used
 
-| Service   | Port |
-|-----------|------|
-| Backend   | 8080 |
-| Frontend  | 3000 |
-| WebSocket | 8080 (same as backend) |
+| Service   | Port | URL |
+|-----------|------|-----|
+| Backend   | 8080 | http://localhost:8080 |
+| Frontend  | 3000 | http://localhost:3000 |
+| WebSocket | 8080 | ws://localhost:8080/ws |
 
 ---
 
@@ -116,8 +94,9 @@ Or register a new account at http://localhost:3000/register
 
 | Problem | Solution |
 |---------|----------|
-| Backend won't start | Make sure no other process is using port 8080: `netstat -ano \| findstr :8080` |
+| Backend won't start | Make sure port 8080 is free: `netstat -ano \| findstr :8080` |
 | Frontend won't start | Make sure port 3000 is free, or run `npm run dev -- --port 3001` |
-| Agent says "not paired" | Run `node pairing.js` first to pair |
+| Agent says "not paired" | Run `node pairing.js` first |
 | "Connection refused" | Start the backend before the agent |
 | Expired JWT / 401 errors | Re-login at http://localhost:3000/login |
+| PowerShell execution policy | Run: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |

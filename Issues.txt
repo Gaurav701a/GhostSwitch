@@ -1,0 +1,17 @@
+Issues:
+
+1) Volume up, down and mute are working slow.
+
+2) websocket is not working properly when the device displayed is opened.
+
+3) What is the Significance of this CPU History (2H), as I can't see anything in that graph
+
+4) Websocket for the Recent commands are not working properly (same as offline and online one).
+
+5) Why when no device are present then 2 buttons are there for the same work (Pair a device and Add device).
+
+6) Why there is one extra nav as Pair device as the the Add device is already present in dashboard.
+
+7) When I connect the device and send commands and tested it then also Activity Logs is empty, why?Is Activity logs are for some other use?
+
+8) What is the signeficance of the settings and do we need to show all the things that we are showing to user (Abstraction).
